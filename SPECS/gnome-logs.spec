@@ -1,6 +1,6 @@
 Name:           gnome-logs
 Version:        3.36.0
-Release:        6%{?dist}
+Release:        8%{?dist}
 Summary:        Log viewer for the systemd journal
 
 License:        GPLv3+
@@ -11,6 +11,7 @@ BuildRequires:  desktop-file-utils
 BuildRequires:  docbook-dtds
 BuildRequires:  docbook-style-xsl
 BuildRequires:  gcc
+BuildRequires:  git
 BuildRequires:  itstool
 BuildRequires:  libxslt
 BuildRequires:  meson
@@ -19,11 +20,16 @@ BuildRequires:  pkgconfig(libsystemd)
 BuildRequires:  /usr/bin/appstream-util
 Requires:       gsettings-desktop-schemas
 
+Patch10001: 0001-gl-application.c-add-four-shortcuts.patch
+Patch10002: 0002-help-overlay.ui-Add-three-shortcuts.patch
+
+Patch20001: 0001-gl-window-Set-default-width-height.patch
+
 %description
 A log viewer for the systemd journal.
 
 %prep
-%setup -q
+%autosetup -S git
 
 
 %build
@@ -55,6 +61,14 @@ A log viewer for the systemd journal.
 
 
 %changelog
+* Wed Jan 25 2023 Ray Strode <rstrode@redhat.com> - 3.36.0-8
+- Fix window resizing
+  Resolves: #2035832
+
+* Wed Dec 14 2022 Ray Strode <rstrode@redhat.com> - 3.36.0-7
+- Fix shortcuts
+  Resolves: #2062860
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 3.36.0-6
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
